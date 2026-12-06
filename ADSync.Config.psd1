@@ -53,6 +53,13 @@
     #         DescPatterns = @("*TACACS*", "*Network Device Admin*")
     #         Usernames    = @("switch_admin")
     #     }
+    #     isTier0 = @{
+    #         Groups       = @("Tier 0 Accounts")
+    #         OUs          = @("OU=Tier 0,DC=example,DC=com")
+    #         NamePatterns = @("tier0_*")
+    #         DescPatterns = @("*Tier 0*")
+    #         Usernames    = @("tier0_admin")
+    #     }
     # }
 
     # Example: Add more attributes to exclude (these are appended to the default internal list)

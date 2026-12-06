@@ -343,6 +343,14 @@ function Initialize-DefaultCustomization {
             DescPatterns = @()
             Usernames    = @()
         }
+        # Define rules for Tier-0 accounts
+        isTier0 = @{
+            Groups       = @()
+            OUs          = @()
+            NamePatterns = @()
+            DescPatterns = @()
+            Usernames    = @()
+        }
     }
 
     # Custom AD attribute classification and CII userType mapping
@@ -604,6 +612,7 @@ function Initialize-ClassificationSummary {
             ExternalAccounts = 0
             AgenticIdentities = 0
             DeviceAdmins = 0
+            Tier0Accounts = 0
             NormalAccounts = 0
         }
         Map = [ordered]@{
@@ -613,6 +622,7 @@ function Initialize-ClassificationSummary {
             isExternalAccount = "ExternalAccounts"
             isAgentic = "AgenticIdentities"
             isDeviceAdmin = "DeviceAdmins"
+            isTier0 = "Tier0Accounts"
         }
     }
 }
@@ -1145,6 +1155,7 @@ function Get-CIIAttributes {
         isExternalAccount = $false
         isAgentic = $false
         isDeviceAdmin = $false
+        isTier0 = $false
     }
 
     $sam = $adAttributes.samAccountName
@@ -1229,6 +1240,7 @@ function Get-CIIAttributes {
         isExternalAccount = $classifications.isExternalAccount
         isAgentic       = $classifications.isAgentic
         isDeviceAdmin   = $classifications.isDeviceAdmin
+        isTier0         = $classifications.isTier0
     }
 
     if ($adAttributes.whenCreated -ne $null) {
@@ -1445,6 +1457,7 @@ function Process-Users {
         "External Accounts: $($classificationData.Summary.ExternalAccounts)",
         "Agentic Identities: $($classificationData.Summary.AgenticIdentities)",
         "Device Admins: $($classificationData.Summary.DeviceAdmins)",
+        "Tier-0 Accounts: $($classificationData.Summary.Tier0Accounts)",
         "",
         "Total Time: $($totalTime.ToString('hh\:mm\:ss'))",
         "Average Rate: $averageRate users/sec"
