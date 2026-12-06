@@ -48,7 +48,7 @@ The solution leverages PowerShell scripts to act as a data collector and a secur
 *   **Nested Group Resolution**: Automatically resolves nested group memberships for accurate visibility.
 *   **Preview Mode**: Test your script configuration and view collected data before sending it to CII.
 *   **Attribute Filtering**: Tailor the script to fetch only specific attributes based on your organizational needs.
-*   **User Classification**: Define rules to classify users as service accounts, administrators, executives, and to flag agentic or device administrator identities.
+*   **User Classification**: Define rules to classify users as service accounts, administrators, executives, and to flag agentic identities, device administrators, or Tier 0 accounts.
 *   **User Filtering**: Include/exclude users based on OUs, naming patterns, or explicit lists.
 *   **Progress Tracking**: Periodic progress report with ETA and processing rates.
 
@@ -151,7 +151,9 @@ Once installed and configured, you can run the CII `ADSync.ps1` script to collec
 > Executives: 3
 > External Accounts: 7
 > Agentic Identities: 2
-> Device Admin Accounts: 9
+> Device Admins: 9
+> Tier-0 Accounts: 2
+>
 > Total Time: 00:00:51
 > Average Rate: 193.18 users/sec
 > ADSync completed at: 2025-08-04 09:25:25
@@ -179,7 +181,7 @@ Available customizations:
 > ```
 
 *   **User Classification Rules**:
-    You can define rules within the script to classify users *before* ingestion into Cisco Identity Intelligence. This allows you to categorize users as External, Service Accounts, Admins, Special Accounts (Executives), and to flag agentic or device administrator identities. You can configure these classifications using five methods:
+    You can define rules within the script to classify users *before* ingestion into Cisco Identity Intelligence. This allows you to categorize users as External, Service Accounts, Admins, Special Accounts (Executives), and to flag agentic identities, device administrators, or Tier 0 accounts. You can configure these classifications using five methods:
 
     1.  **Active Directory Group Membership**: Classify users based on their membership in specific AD groups.
     2.  **Organizational Unit (OU) Membership**: Classify users based on the Organizational Unit they reside in. 
@@ -192,6 +194,8 @@ Available customizations:
     Use the isAgentic flag to indicate to CII that an identity primarily performs agentic activities; this does not affect the user type.
 
     Use the isDeviceAdmin flag to indicate to CII that an identity is expected to perform device administration activities (for example configuring a switch, router, or firewall administration and TACACS usage); this does not affect the user type.
+
+    Use the `isTier0` flag to identify accounts that match your Tier 0 rules while keeping their existing CII user type.
 
 > ```powershell
 > classificationRules = @{
@@ -273,6 +277,20 @@ Available customizations:
 >         # Usernames    = @("switch_admin", "router_ops")
 >         Usernames    = @()
 >     }
+>     # Define rules for Tier 0 accounts
+>     isTier0 = @{
+>         # Groups       = @("Tier 0 Accounts")
+>         Groups       = @()
+>         # OUs          = @("OU=Tier 0,DC=acme,DC=com")
+>         OUs          = @()
+>         # NamePatterns = @("tier0_*")
+>         NamePatterns = @()
+>         # DescPatterns = @("*Tier 0*")
+>         DescPatterns = @()
+>         # Usernames    = @("tier0_admin")
+>         Usernames    = @()
+>     }
+> }
 > ```
 
 If you use a custom AD attribute to define your user roles, you can configure the script to map its values to CII user types. The values on the left are examples of customer-defined values stored in the selected AD attribute. The values on the right must be one of the predefined CII user types: `employee`, `admin`, `service`, `external`, or `executive`. This mapping does not create new CII user types.
