@@ -164,6 +164,7 @@ $script:mandatoryAttributes = @(
     "whenCreated",
     "whenChanged",
     "lastLogon",
+    "lastLogonTimestamp",
     "pwdLastSet",
     "badPasswordTime"
 )
@@ -342,6 +343,7 @@ function Initialize-DefaultCustomization {
             DescPatterns = @()
             Usernames    = @()
         }
+        # Define rules for T0 accounts
         isTier0 = @{
             Groups       = @()
             OUs          = @()
