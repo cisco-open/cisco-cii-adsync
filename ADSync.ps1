@@ -343,7 +343,7 @@ function Initialize-DefaultCustomization {
             DescPatterns = @()
             Usernames    = @()
         }
-        # Define rules for T0 accounts
+        # Define rules for Tier-0 accounts
         isTier0 = @{
             Groups       = @()
             OUs          = @()
