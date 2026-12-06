@@ -164,6 +164,7 @@ $script:mandatoryAttributes = @(
     "whenCreated",
     "whenChanged",
     "lastLogon",
+    "lastLogonTimestamp",
     "pwdLastSet",
     "badPasswordTime"
 )
@@ -1240,6 +1241,9 @@ function Get-CIIAttributes {
     }
     $val = Convert-FileTimeUtc $adAttributes.lastLogon
     if ($val) { $ciiAttributes["isoLastSuccessfulLogin"] = $val }
+
+    $val = Convert-FileTimeUtc $adAttributes.lastLogonTimestamp
+    if ($val) { $ciiAttributes["isoLastReplicatedLogon"] = $val }
 
     $val = Convert-FileTimeUtc $adAttributes.pwdLastSet
     if ($val) { $ciiAttributes["isoLastPasswordChange"] = $val }
