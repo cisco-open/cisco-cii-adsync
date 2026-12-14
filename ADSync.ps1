@@ -422,7 +422,8 @@ function Convert-GeneralizedTimeUtc {
     param([string]$Value)
     if ([string]::IsNullOrWhiteSpace($Value)) { return $null }
     try {
-        return ([DateTime]::Parse($Value)).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        $culture = [System.Globalization.CultureInfo]::InvariantCulture
+        return [DateTime]::Parse($Value, $culture).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", $culture)
     } catch { return $null }
 }
 
@@ -436,7 +437,7 @@ function Convert-FileTimeUtc {
     } catch { return $null }
     if ($fileTime -le 0) { return $null }
     try {
-        return [DateTime]::FromFileTimeUtc($fileTime).ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+        return [DateTime]::FromFileTimeUtc($fileTime).ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", [System.Globalization.CultureInfo]::InvariantCulture)
     } catch { return $null }
 }
 
